@@ -1,5 +1,5 @@
-[submodule ".devcontainer"]
-	path = .devcontainer
+[submodule ".externpro"]
+	path = .externpro
 	url = https://github.com/externpro/externpro
 [submodule "mswbin"]
 	path = mswbin
