@@ -1,0 +1,18 @@
+{
+  "format_version": 1,
+  "catalog": "externpro/FFmpeg",
+  "pins_sha256": "d58786723e565982eb98aa0b9494a23d0b8077ce0670311faf1dc10c09fe7148",
+  "aliases": {"BZip2": "bzip2", "Boost": "boost", "CURL": "curl", "Ceres": "ceres-solver", "EXPAT": "libexpat", "Eigen3": "eigen", "GEOS": "geos", "GLEW": "glew", "GTest": "googletest", "HDF5": "hdf5", "Jasper": "jasper", "LibSSH2": "libssh2", "Libssh2": "libssh2", "Lua": "lua", "OpenSSL": "openssl", "Patch": "patch", "Protobuf": "protobuf", "ZLIB": "zlib", "wx": "wxWidgets", "wxwidgets": "wxWidgets"},
+  "nodes": {
+    "FFmpeg": {"repo": "github.com/externpro/FFmpeg", "tag": "xpv4.3.1.7", "manifest_sha256": "9cf26205454de2669476c9204541226f6ea145840b15e62033b3c84fc16518d8", "origin": "catalog", "desc": "complete, cross-platform solution to record, convert and stream audio and video", "license": "[LGPL-2.1-or-later](https://www.ffmpeg.org/legal.html 'LGPL version 2.1 or later')", "web": "https://www.ffmpeg.org/", "upstream": "github.com/FFmpeg/FFmpeg", "xpdiff": "bin[msw], native[unix]", "base": "n2.6.2"},
+    "openh264": {"repo": "github.com/externpro/openh264", "tag": "xpv1.4.0.5", "manifest_sha256": "929934283922fb976aa4bc6095331c9c7afd98b1b1ced0758f2e053e2bee7f54", "origin": "catalog", "desc": "a codec library which supports H.264 encoding and decoding", "license": "[BSD-2-Clause](http://www.openh264.org/faq.html 'BSD 2-Clause Simplified License')", "web": "http://www.openh264.org/", "upstream": "github.com/cisco/openh264", "xpdiff": "intro", "base": "v1.4.0"},
+    "yasm": {"repo": "github.com/externpro/yasm", "tag": "xpv1.3.0.5", "manifest_sha256": "9317fa0e9507aff4b9c6945821782b94095052faacb898d1f1f7ad2c31ed5108", "origin": "catalog", "desc": "assembler and disassembler for the Intel x86 architecture", "license": "[BSD-2-Clause](https://github.com/yasm/yasm/blob/v1.3.0/COPYING 'BSD 2-Clause Simplified License')", "web": "http://yasm.tortall.net/", "upstream": "github.com/yasm/yasm", "xpdiff": "patch", "base": "v1.3.0"},
+    "Threads": {"repo": "github.com/externpro/Threads", "tag": "xpv1.0.5", "manifest_sha256": "7d4e15fbd5ca33c45839bf0b41c2f04fa31dc1853c524644a74ccacb4fc3da4e", "origin": "catalog", "desc": "Finds and determines the thread library of the system for multithreading support", "license": "[LGPL-2.1-or-later](https://spdx.org/licenses/LGPL-2.1-or-later.html 'GNU Lesser General Public License v2.1 or later')", "web": "https://cmake.org/cmake/help/latest/module/FindThreads.html", "xpdiff": "bin", "base": "v0"}
+  },
+  "edges": [
+    {"dependent": "FFmpeg", "dependency": "openh264", "kind": "dep", "expected": {"repo": "github.com/externpro/openh264", "tag": "xpv1.4.0.5", "manifest_sha256": "929934283922fb976aa4bc6095331c9c7afd98b1b1ced0758f2e053e2bee7f54"}, "mismatch": false},
+    {"dependent": "FFmpeg", "dependency": "yasm", "kind": "pvt_dep", "expected": {"repo": "github.com/externpro/yasm", "tag": "xpv1.3.0.5", "manifest_sha256": "9317fa0e9507aff4b9c6945821782b94095052faacb898d1f1f7ad2c31ed5108"}, "mismatch": false},
+    {"dependent": "openh264", "dependency": "Threads", "kind": "dep", "expected": {"repo": "github.com/externpro/Threads", "tag": "xpv1.0.5", "manifest_sha256": "7d4e15fbd5ca33c45839bf0b41c2f04fa31dc1853c524644a74ccacb4fc3da4e"}, "mismatch": false},
+    {"dependent": "openh264", "dependency": "yasm", "kind": "pvt_dep", "expected": {"repo": "github.com/externpro/yasm", "tag": "xpv1.3.0.5", "manifest_sha256": "9317fa0e9507aff4b9c6945821782b94095052faacb898d1f1f7ad2c31ed5108"}, "mismatch": false}
+  ]
+}
